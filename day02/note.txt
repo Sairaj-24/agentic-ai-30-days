@@ -1,0 +1,123 @@
+Creating a manual conversation memory similar to as used in Ai chatbots
+
+(State Management Architecture)
+
+
+
+
+
+
+
+"""
+(env) C:\sai\agentic-ai-30-days\day02>py StateManagement.py
+You: hi
+Gemini-2.5-flash : Hi there! How can I help you today?
+You: my fav color is cyan
+Gemini-2.5-flash : Oh, cyan is a beautiful choice! It's such a vibrant and calm
+ing color, often associated with clear skies, tropical waters, and even technology.
+
+What is it about cyan that you love the most? Does it make you feel a certain way?
+You: what is my fav color
+Gemini-2.5-flash : Your favorite color is **cyan**!
+You: is it right?
+Gemini-2.5-flash : Yes, it's absolutely right! You just told me your favorite color is cyan. I remembered! 😊
+You: exit
+Gemini-2.5-flash : Okay, understood.
+
+It was nice chatting with you about your favorite color, cyan! If you need anything else later, just come back and say hi.
+
+Have a great day/evening!
+You: Traceback (most recent call last):
+  File "C:\sai\agentic-ai-30-days\day02\StateManagement.py", line 24, in <module>
+    user_inp = input("You: ")
+               ^^^^^^^^^^^^^^
+KeyboardInterrupt
+^C
+"""
+
+
+
+
+
+
+
+
+
+
+
+(env) C:\sai\agentic-ai-30-days\day02>py StateManagement.py
+You: hi
+Gemini-2.5-flash : Hi there! How can I help you today?
+You: my fav color is cyan
+Gemini-2.5-flash : Oh, cyan is a beautiful choice! It's such a vibrant and calm
+ing color, often associated with clear skies, tropical waters, and even technology.
+
+What is it about cyan that you love the most? Does it make you feel a certain way?
+You: what is my fav color
+
+(env) C:\sai\agentic-ai-30-days\day02>py StateManagement.py
+You: exit
+Closing Chat...
+[]
+
+(env) C:\sai\agentic-ai-30-days\day02>py StateManagement.py
+You: hi
+Gemini-2.5-flash : Hello! How can I help you today?
+You: exit
+Closing Chat...
+[{'role': 'user', 'parts': [{'text': 'hi'}]}, {'role': 'model', 'parts': [{'text': 'Hello! How can I help you today?'}]}]
+
+(env) C:\sai\agentic-ai-30-days\day02>py StateManagement.py
+You: my name is sai
+Gemini-2.5-flash : Hello Sai! It's nice to meet you.
+You: what is my name
+Gemini-2.5-flash : Your name is Sai.
+You: exit
+Closing Chat...
+[{'role': 'user', 'parts': [{'text': 'my name is sai'}]}, {'role': 'model', 'parts': [{'text': "Hello Sai! It's nice to meet you."}]}, {'role': 'user', 'parts': [{'text': 'what is my name'}]}, {'role': 'model', 'parts': [{'text': 'Your name is Sai.'}]}]
+
+
+
+
+
+
+
+for this basic "hi" prompt its taking 443 thoughToken 
+You: hi
+Gemini-2.5-flash : Hi there! How can I help you today?
+-----Token analysis-----
+Input Tokens (The History):  2      
+Output Tokens (The Answer):  10     
+Thought tokens : 443
+Total Tokens Billed:         455    
+------------------------------------
+
+why??
+
+Gemini-2.5-flash is a thinking model so it requires to generate chain of logic
+
+
+Can be fixed in config by adding 
+"thinkingBudget"
+
+
+"""
+thinking_config = types.ThinkingConfig(
+    thinking_budget=64
+)
+
+config = types.GenerateContentConfig(
+    thinking_config=thinking_config
+)
+"""
+
+
+Chat with Gemini-2.5-flash initialised. Type 'exit' to quit.
+You: hi
+Gemini-2.5-flash : Hi there! How can I help you today?
+-----Token analysis-----
+Input Tokens (The History):  2      
+Output Tokens (The Answer):  10     
+Thought tokens : 37
+Total Tokens Billed:         49     
+------------------------------------
