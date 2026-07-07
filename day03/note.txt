@@ -1,0 +1,122 @@
+From here, I added environment variable in my system variable
+so not using load_dotenv() from dotenv
+
+Step 1
+Creating prompt in which content to fetch is defined, and then adding using user message
+to the prompt in order to obtain details from it in key:value pairs as json
+
+
+results using gemini-3.1-flash lite
+Running naive contact extractor
+
+---Raw response----
+{
+  "name": "Priya",
+  "email": "priya@email.com",
+  "plan_interest": "Pro",    
+  "demo_requested": true     
+}
+--------
+Extracted successfully {'name': 'Priya', 'email': 'priya@email.com', 'plan_interest':
+ 'Pro', 'demo_requested': True}
+
+---Raw response----
+{
+  "name": "mark",  
+  "email": "mark.v@outlook.com",
+  "plan_interest": "Enterprise",
+  "demo_requested": true
+}
+--------
+Extracted successfully {'name': 'mark', 'email': 'mark.v@outlook.com', 'plan_interest
+': 'Enterprise', 'demo_requested': True}
+
+---Raw response----
+{
+  "name": "Sarah Lee",
+  "email": "sarah@startup.io",
+  "plan_interest": "basic",
+  "demo_requested": false
+}
+--------
+Extracted successfully {'name': 'Sarah Lee', 'email': 'sarah@startup.io', 'plan_inter
+est': 'basic', 'demo_requested': False}
+
+---Raw response----
+{
+  "name": "Jonathan",
+  "email": "sales@corp.com",
+  "plan_interest": "custom",
+  "demo_requested": false
+}
+
+5 on 5
+
+
+
+results using gemini-2.5-flash-lite
+
+Running naive contact extractor
+
+---Raw response----
+```json
+{
+    "name": "Priya",
+    "email": "priya@email.com", 
+    "plan_interest": "Pro plan",
+    "demo_requested": true      
+}
+```
+--------
+Json parsing error Expecting value: line 1 column 1 (char 0)
+
+---Raw response----
+```json
+{
+  "name": "mark",
+  "email": "mark.v@outlook.com",
+  "plan_interest": "Enterprise",
+  "demo_requested": true
+}
+```
+--------
+Json parsing error Expecting value: line 1 column 1 (char 0)
+
+---Raw response----
+```json
+{
+  "name": "Sarah Lee",
+  "email": "sarah@startup.io",
+  "plan_interest": "basic",
+  "demo_requested": false
+}
+```
+--------
+Json parsing error Expecting value: line 1 column 1 (char 0)
+
+---Raw response----
+```json
+{
+  "name": "Jonathan",
+  "email": "sales@corp.com",
+  "plan_interest": "custom",
+  "demo_requested": false
+}
+```
+--------
+Json parsing error Expecting value: line 1 column 1 (char 0)
+
+---Raw response----
+```json
+{
+  "name": null,
+  "email": "help@me.com",
+  "plan_interest": "Pro",
+  "demo_requested": true
+}
+```
+--------
+Json parsing error Expecting value: line 1 column 1 (char 0)
+Out of 5 test messages, 0 contacts extracted successfully.
+
+
