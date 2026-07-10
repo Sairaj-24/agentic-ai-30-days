@@ -120,3 +120,15 @@ Json parsing error Expecting value: line 1 column 1 (char 0)
 Out of 5 test messages, 0 contacts extracted successfully.
 
 
+
+
+USING TYPED_EXTRACTOR (on gemini-2.5-flash-lite)
+
+Name:Priya,Email:priya@email.com,Interested in: Pro,Demo_req:True
+Name:mark,Email:mark.v@outlook.com,Interested in: Enterprise,Demo_req:True
+Name:Sarah Lee,Email:sarah@startup.io,Interested in: basic,Demo_req:False
+Name:Jonathan,Email:sales@corp.com,Interested in: custom plan,Demo_req:False
+Name:Unknown,Email:help@me.com,Interested in: Pro,Demo_req:True
+
+
+gives 5 0n 5 Correct!
